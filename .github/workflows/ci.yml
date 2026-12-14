@@ -40,16 +40,15 @@ env:
 jobs:
   test_linux:
     name: Test on Ubuntu, Swift ${{ matrix.swift }}
-    runs-on: ubuntu-latest
+    # The official Swift image on a pinned Ubuntu, as FOSUtilities' CI runs it: FOSUtilities 0.23.0 needs swift-tools
+    # 6.3, and setup-swift 2.4.0 refuses Ubuntu 26.04, which ubuntu-latest now names
+    runs-on: ubuntu-26.04
+    container: swift:${{ matrix.swift }}-resolute
     strategy:
       fail-fast: false
       matrix:
-        swift: ["6.2"]
+        swift: ["6.4.0"]
     steps:
-      - uses: swift-actions/setup-swift@7ca6abe6b3b0e8b5421b88be48feee39cbf52c6a # v2.4.0
-        with:
-          swift-version: ${{ matrix.swift }}
-
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
 
       - name: Build
