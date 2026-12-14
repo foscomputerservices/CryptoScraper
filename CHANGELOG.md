@@ -6,6 +6,16 @@ Each pull request adds its entry under the version it will be released as, dated
 
 ## [Unreleased]
 
+## [0.15.2] - 2026-12-14
+
+swift-crypto 5, past the advisories that reach every 4.x. PR #42.
+
+### Changed
+
+- **swift-crypto:** the requirement is `from: "5.1.2"`, in place of `"3.0.0"..<"5.0.0"`. swift-crypto's advisories GHSA-rch3-xxjq-365j (X25519 accepts low-order public keys), GHSA-jwv7-rv4f-rff2 (VOPRF input length) and GHSA-c24m-vphm-p22w (`KDF.Scrypt` ignores `maxMemory`) reach every 4.x and are fixed only in 5.0.3 and 5.1.2. CryptoKraken and CryptoCoinbase use swift-crypto on Linux alone (SHA-256, HMAC-SHA512, P-256), unchanged at the call sites; none of the three affected functions is called.
+- **FOSUtilities:** the requirement is `from: "0.23.0"`, in place of `from: "0.20.0"`: 0.23.0 is the first FOSUtilities that admits swift-crypto 5.
+- No public API changes.
+
 ## [0.15.1] - 2026-10-25
 
 The owner's accounts, as the exchange lists them, so a move's side can be named. PR #40.

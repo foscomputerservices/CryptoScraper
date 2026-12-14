@@ -59,12 +59,12 @@ let package = Package(
         )
     ],
     dependencies: [
-        .package(url: "https://github.com/foscomputerservices/FOSUtilities.git", from: "0.20.0"),
+        .package(url: "https://github.com/foscomputerservices/FOSUtilities.git", from: "0.23.0"),
         // CryptoHyperliquid alone: secp256k1 and Keccak-256 for the agent's signature (AR33)
         .package(url: "https://github.com/Boilertalk/secp256k1.swift.git", from: "0.1.7"),
         .package(url: "https://github.com/krzyzanowskim/CryptoSwift.git", from: "1.8.1"),
         // CryptoKraken and CryptoCoinbase on Linux: SHA-256, HMAC-SHA512 and P-256 (CryptoKit's API) where CryptoKit is absent
-        .package(url: "https://github.com/apple/swift-crypto.git", "3.0.0"..<"5.0.0"),
+        .package(url: "https://github.com/apple/swift-crypto.git", from: "5.1.2"),
         // Test-only: the two-driver encoding test of CryptoAssetTests
         .package(url: "https://github.com/vapor/vapor.git", .upToNextMajor(from: "4.119.0")),
         .package(url: "https://github.com/vapor/fluent.git", .upToNextMajor(from: "4.12.0")),
