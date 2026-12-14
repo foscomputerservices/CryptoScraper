@@ -8,7 +8,7 @@ Each pull request adds its entry under the version it will be released as, dated
 
 ## [0.15.2] - 2026-12-14
 
-swift-crypto 5, past the advisories that reach every 4.x. PR #42.
+swift-crypto 5, past the advisories that reach every 4.x. PR #44.
 
 ### Changed
 
